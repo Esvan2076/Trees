@@ -15,6 +15,10 @@ public:
 	void insertNode(const int);
 	void deleteNode(const int);
 
+	int getHeight(TreeNode*);
+	int heightB(TreeNode*);
+	bool isBalanced();
+
 	void printInorder(TreeNode*);
 	void printPreorder(TreeNode*);
 	void printPostorder(TreeNode*);

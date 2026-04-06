@@ -67,6 +67,35 @@ void BinaryTree::deleteRecursive(TreeNode*& node, int val) {
 	}
 }
 
+int BinaryTree::getHeight(TreeNode* node) {
+	if (node == nullptr) return 0;
+
+	int left = getHeight(node->left);
+	int right = getHeight(node->right);
+
+	return 1 + std::max(left, right);
+}
+
+int BinaryTree::heightB(TreeNode* node) {
+	if (node == nullptr) return 0;
+
+	int left = heightB(node->left);
+	if (left == -1) return -1;
+	int right = heightB(node->right);
+	if (right == -1) return -1;
+
+	if (abs(left - right) > 1) {
+		return -1;
+	}
+	return 1 + std::max(left, right);
+}
+
+bool BinaryTree::isBalanced() {
+	if (heightB(head) == -1) return false;
+
+	return true;
+}
+
 void BinaryTree::printInorder(TreeNode* node) {
 
 }
